@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <constants><name>Standard_Window_Days</name><dataType>Number</dataType><value><numberValue>30.0</numberValue></value></constants>
+    <constants><name>Blanket_Window_Days</name><dataType>Number</dataType><value><numberValue>90.0</numberValue></value></constants>
+    <description>Training-only PP-14 prototype. Two manually entered synthetic order lines; no record reads or writes, transport actions, RMA, credit or ERP integration. Prior returns and boundary-day policy are not validated.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Line1_Result</name><dataType>String</dataType>
+        <expression>IF({!Line1_Id} = {!Line2_Id}, {!$Label.PW_Duplicate_Line}, IF(OR({!Line1_Shipped} &lt;= 0, {!Line1_Requested} &lt;= 0, {!Line1_Requested} &gt; {!Line1_Shipped}, MOD({!Line1_Shipped}, 1) &lt;&gt; 0, MOD({!Line1_Requested}, 1) &lt;&gt; 0), {!$Label.PW_Bad_Quantity}, IF({!Line1_Ship_Date} &gt; TODAY(), {!$Label.PW_Bad_Date}, IF({!Line1_Cut}, {!$Label.PW_Excluded_Cut}, IF({!Line1_Special}, {!$Label.PW_Excluded_Special}, IF({!Line1_Opened_Safety}, {!$Label.PW_Excluded_Safety}, IF({!Line1_Used_Tool}, {!$Label.PW_Used_Tool_Warranty}, IF(NOT({!Line1_Facts_Confirmed}), {!$Label.PW_Incomplete_Review}, IF(TODAY() - {!Line1_Ship_Date} &gt; IF({!Line1_Blanket}, {!Blanket_Window_Days}, {!Standard_Window_Days}), {!$Label.PW_Expired}, IF({!Line1_Hazmat}, {!$Label.PW_Hazmat_Result}, {!$Label.PW_Eligible_Result}))))))))))</expression>
+    </formulas>
+    <formulas>
+        <name>Line2_Result</name><dataType>String</dataType>
+        <expression>IF({!Line1_Id} = {!Line2_Id}, {!$Label.PW_Duplicate_Line}, IF(OR({!Line2_Shipped} &lt;= 0, {!Line2_Requested} &lt;= 0, {!Line2_Requested} &gt; {!Line2_Shipped}, MOD({!Line2_Shipped}, 1) &lt;&gt; 0, MOD({!Line2_Requested}, 1) &lt;&gt; 0), {!$Label.PW_Bad_Quantity}, IF({!Line2_Ship_Date} &gt; TODAY(), {!$Label.PW_Bad_Date}, IF({!Line2_Cut}, {!$Label.PW_Excluded_Cut}, IF({!Line2_Special}, {!$Label.PW_Excluded_Special}, IF({!Line2_Opened_Safety}, {!$Label.PW_Excluded_Safety}, IF({!Line2_Used_Tool}, {!$Label.PW_Used_Tool_Warranty}, IF(NOT({!Line2_Facts_Confirmed}), {!$Label.PW_Incomplete_Review}, IF(TODAY() - {!Line2_Ship_Date} &gt; IF({!Line2_Blanket}, {!Blanket_Window_Days}, {!Standard_Window_Days}), {!$Label.PW_Expired}, IF({!Line2_Hazmat}, {!$Label.PW_Hazmat_Result}, {!$Label.PW_Eligible_Result}))))))))))</expression>
+    </formulas>
+    <interviewLabel>Pinewick Return Eligibility Prototype {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Pinewick Return Eligibility Prototype</label>
+    <processMetadataValues><name>BuilderType</name><value><stringValue>LightningFlowBuilder</stringValue></value></processMetadataValues>
+    <processMetadataValues><name>CanvasMode</name><value><stringValue>AUTO_LAYOUT_CANVAS</stringValue></value></processMetadataValues>
+    <processMetadataValues><name>OriginBuilderType</name><value><stringValue>LightningFlowBuilder</stringValue></value></processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>First_Line</name><label>First Line</label><locationX>100</locationX><locationY>100</locationY><allowBack>true</allowBack><allowFinish>false</allowFinish><allowPause>false</allowPause>
+        <connector><targetReference>Second_Line</targetReference></connector>
+        <fields><name>First_Intro</name><fieldText>&lt;p&gt;{!$Label.PW_Prototype_Intro}&lt;/p&gt;&lt;p&gt;{!$Label.PW_Line_One}&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields>
+        <fields><name>Line1_Id</name><dataType>String</dataType><fieldText>{!$Label.PW_Line_Identifier}</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+        <fields><name>Line1_Ship_Date</name><dataType>Date</dataType><fieldText>{!$Label.PW_Ship_Date}</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+        <fields><name>Line1_Shipped</name><dataType>Number</dataType><fieldText>{!$Label.PW_Shipped_Quantity}</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired><scale>0</scale></fields>
+        <fields><name>Line1_Requested</name><dataType>Number</dataType><fieldText>{!$Label.PW_Requested_Quantity}</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired><scale>0</scale></fields>
+        <fields><name>Line1_Blanket</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Blanket_Release}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line1_Cut</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Cut_To_Length}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line1_Special</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Special_Order}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line1_Opened_Safety</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Opened_Safety}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line1_Used_Tool</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Used_Tool}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line1_Hazmat</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Hazmat}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line1_Facts_Confirmed</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Facts_Confirmed}</fieldText><fieldType>InputField</fieldType></fields>
+        <showFooter>true</showFooter><showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Second_Line</name><label>Second Line</label><locationX>100</locationX><locationY>300</locationY><allowBack>true</allowBack><allowFinish>false</allowFinish><allowPause>false</allowPause>
+        <connector><targetReference>Results</targetReference></connector>
+        <fields><name>Second_Intro</name><fieldText>&lt;p&gt;{!$Label.PW_Line_Two}&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields>
+        <fields><name>Line2_Id</name><dataType>String</dataType><fieldText>{!$Label.PW_Line_Identifier}</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+        <fields><name>Line2_Ship_Date</name><dataType>Date</dataType><fieldText>{!$Label.PW_Ship_Date}</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired></fields>
+        <fields><name>Line2_Shipped</name><dataType>Number</dataType><fieldText>{!$Label.PW_Shipped_Quantity}</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired><scale>0</scale></fields>
+        <fields><name>Line2_Requested</name><dataType>Number</dataType><fieldText>{!$Label.PW_Requested_Quantity}</fieldText><fieldType>InputField</fieldType><isRequired>true</isRequired><scale>0</scale></fields>
+        <fields><name>Line2_Blanket</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Blanket_Release}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line2_Cut</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Cut_To_Length}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line2_Special</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Special_Order}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line2_Opened_Safety</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Opened_Safety}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line2_Used_Tool</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Used_Tool}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line2_Hazmat</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Hazmat}</fieldText><fieldType>InputField</fieldType></fields>
+        <fields><name>Line2_Facts_Confirmed</name><dataType>Boolean</dataType><fieldText>{!$Label.PW_Facts_Confirmed}</fieldText><fieldType>InputField</fieldType></fields>
+        <showFooter>true</showFooter><showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Results</name><label>Results</label><locationX>100</locationX><locationY>500</locationY><allowBack>true</allowBack><allowFinish>true</allowFinish><allowPause>false</allowPause>
+        <fields><name>Result_Notice</name><fieldText>&lt;p&gt;{!$Label.PW_Result_Notice}&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields>
+        <fields><name>First_Result</name><fieldText>&lt;p&gt;&lt;strong&gt;{!$Label.PW_Line_One}: {!Line1_Id}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!Line1_Result}&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields>
+        <fields><name>Second_Result</name><fieldText>&lt;p&gt;&lt;strong&gt;{!$Label.PW_Line_Two}: {!Line2_Id}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!Line2_Result}&lt;/p&gt;</fieldText><fieldType>DisplayText</fieldType></fields>
+        <showFooter>true</showFooter><showHeader>true</showHeader>
+    </screens>
+    <start><locationX>50</locationX><locationY>0</locationY><connector><targetReference>First_Line</targetReference></connector></start>
+    <status>Draft</status>
+</Flow>

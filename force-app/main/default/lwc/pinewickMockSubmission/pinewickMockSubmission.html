@@ -1,0 +1,26 @@
+<template>
+ <lightning-card title={labels.Title} icon-name="standard:orders">
+  <div class="slds-p-around_medium">
+   <p class="slds-m-bottom_medium">{labels.Notice}</p>
+   <lightning-input name="key" label={labels.Key} value={key} onchange={handleInput} maxlength="64" required data-submit></lightning-input>
+   <lightning-button label={labels.Lookup} onclick={handleLookup} disabled={busy} class="slds-m-top_small"></lightning-button>
+   <lightning-input name="account" label={labels.Account} value={account} onchange={handleInput} maxlength="80" required data-submit></lightning-input>
+   <lightning-input name="order" label={labels.Order} value={order} onchange={handleInput} maxlength="80" required data-submit></lightning-input>
+   <lightning-input name="line1" label={labels.Line1} value={line1} onchange={handleInput} maxlength="80" required data-submit></lightning-input>
+   <lightning-input name="qty1" type="number" label={labels.Qty1} value={qty1} onchange={handleInput} min="1" max="999999999" step="1" required data-submit></lightning-input>
+   <lightning-input name="line2" label={labels.Line2} value={line2} onchange={handleInput} maxlength="80" required data-submit></lightning-input>
+   <lightning-input name="qty2" type="number" label={labels.Qty2} value={qty2} onchange={handleInput} min="1" max="999999999" step="1" required data-submit></lightning-input>
+   <lightning-combobox name="reason" label={labels.Reason} value={reason} options={reasonOptions} onchange={handleInput} required data-submit></lightning-combobox>
+   <lightning-input type="checkbox" name="confirmed" label={labels.Confirm} checked={confirmed} onchange={handleInput}></lightning-input>
+   <lightning-button variant="brand" label={labels.Submit} onclick={handleSubmit} disabled={cannotSubmit} class="slds-m-top_small"></lightning-button>
+   <template lwc:if={error}><div role="alert" class="slds-text-color_error slds-m-top_medium">{error}</div></template>
+   <template lwc:if={record}>
+    <section class="slds-box slds-m-top_medium" aria-live="polite"><p><strong>{labels.Status}</strong></p><p>{statusMessage}</p>
+     <template lwc:if={record.Mock_RMA__c}><p>{labels.RMA}: {record.Mock_RMA__c}</p></template>
+     <lightning-combobox name="outcome" label={labels.Outcome} value={outcome} options={outcomeOptions} onchange={handleInput}></lightning-combobox>
+     <lightning-button label={labels.Apply} onclick={handleOutcome} disabled={canApply} class="slds-m-top_small"></lightning-button>
+    </section>
+   </template>
+  </div>
+ </lightning-card>
+</template>

@@ -1,0 +1,8 @@
+<template>
+    <template lwc:if={waiting}><p>{labels.waiting}</p></template>
+    <template lwc:elseif={loading}><p role="status">{labels.loading}</p></template>
+    <template lwc:elseif={failed}><p role="alert">{labels.error}</p></template>
+    <template lwc:else>
+        <c-pinewick-return-line-selector lines={lines} quantity-mode="WHOLE" notice-text={labels.notice}></c-pinewick-return-line-selector>
+    </template>
+</template>

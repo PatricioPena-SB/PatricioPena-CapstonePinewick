@@ -1,0 +1,32 @@
+<template>
+    <section>
+        <h1>{labels.title}</h1>
+        <p>{labels.notice}</p>
+        <h2>{labels.conditions}</h2>
+        <lightning-radio-group label={labels.safetyOpened} options={conditionOptions} value={safetyOpened}
+            data-condition="safetyOpened" onchange={handleCondition}></lightning-radio-group>
+        <lightning-radio-group label={labels.toolUsed} options={conditionOptions} value={toolUsed}
+            data-condition="toolUsed" onchange={handleCondition}></lightning-radio-group>
+        <lightning-radio-group label={labels.toolDefective} options={conditionOptions} value={toolDefective}
+            data-condition="toolDefective" onchange={handleCondition}></lightning-radio-group>
+        <template lwc:if={isLoading}>
+            <p role="status">{labels.loading}</p>
+        </template>
+        <template lwc:elseif={hasError}>
+            <p role="alert">{labels.error}</p>
+        </template>
+        <template lwc:else>
+            <c-pinewick-return-line-selector lines={lines} quantity-mode="WHOLE" onselectionchange={handleSelection}>
+            </c-pinewick-return-line-selector>
+            <h2>{labels.selected}</h2>
+            <template lwc:if={hasSelections}>
+                <ul>
+                    <template for:each={selections} for:item="selection">
+                        <li key={selection.lineKey} data-selection>{selection.lineKey}: {selection.quantity}</li>
+                    </template>
+                </ul>
+            </template>
+            <template lwc:else><p>{labels.noneSelected}</p></template>
+        </template>
+    </section>
+</template>

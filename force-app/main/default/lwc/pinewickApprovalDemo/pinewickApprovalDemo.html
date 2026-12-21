@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title={labels.title} icon-name="standard:approval">
+        <div class="slds-var-p-around_medium">
+            <div class="slds-notify slds-notify_alert slds-alert_warning slds-var-m-bottom_medium" role="status">{labels.notice}</div>
+            <p class="slds-var-m-bottom_medium">{labels.assumptions}</p>
+            <template lwc:if={isDraft}>
+                <lightning-combobox label={labels.scenario} value={scenario} options={options} onchange={handleScenario}></lightning-combobox>
+                <lightning-input class="slds-var-m-top_small" data-field="exception" type="checkbox" label={labels.exception} checked={exception} onchange={handleException}></lightning-input>
+                <div class="slds-var-m-vertical_medium">
+                    <span>{labels.baseFee}</span>
+                    <lightning-formatted-number value={baseFee} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                </div>
+                <template lwc:if={showProposedFee}>
+                    <p class="slds-var-m-bottom_medium">{labels.proposedFee} <lightning-formatted-number value="0" format-style="currency" currency-code="USD"></lightning-formatted-number></p>
+                </template>
+                <lightning-button data-action="submit" label={labels.submit} variant="brand" onclick={handleSubmit}></lightning-button>
+            </template>
+            <template lwc:if={isSubmitted}>
+                <section aria-label={labels.buyerView} class="slds-box slds-var-m-bottom_medium">
+                    <h2 class="slds-text-heading_small slds-var-m-bottom_small">{labels.buyerView}</h2>
+                    <p><strong>{labels.status}</strong> {statusLabel}</p>
+                    <p><strong>{labels.effectiveFee}</strong> <lightning-formatted-number value={effectiveFee} format-style="currency" currency-code="USD"></lightning-formatted-number></p>
+                    <template lwc:if={showProposedFee}><p>{labels.proposedFee} <lightning-formatted-number value="0" format-style="currency" currency-code="USD"></lightning-formatted-number></p></template>
+                    <template lwc:if={isDecided}>
+                        <p><strong>{labels.reason}</strong> {reason}</p>
+                        <p><strong>{labels.decisionTime}</strong> <lightning-formatted-date-time value={decidedAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></p>
+                    </template>
+                </section>
+                <template lwc:if={isPending}>
+                    <section aria-label={labels.reviewerView} class="slds-box slds-var-m-bottom_medium">
+                        <h2 class="slds-text-heading_small slds-var-m-bottom_small">{labels.reviewerView}</h2>
+                        <p>{labels.reviewerNotice}</p>
+                        <lightning-textarea label={labels.reason} value={reason} onchange={handleReason} required></lightning-textarea>
+                        <template lwc:if={showReasonError}><p class="slds-text-color_error" role="alert">{labels.reasonRequired}</p></template>
+                        <div class="slds-var-m-top_small">
+                            <lightning-button data-action="approve" label={labels.approve} variant="brand" onclick={handleApprove}></lightning-button>
+                            <lightning-button class="slds-var-m-left_small" data-action="reject" label={labels.reject} onclick={handleReject}></lightning-button>
+                        </div>
+                    </section>
+                </template>
+                <lightning-button data-action="reset" label={labels.reset} onclick={handleReset}></lightning-button>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Dev training only. Never include this manifest or its component in a production release. -->
+    <types>
+        <members>PW15_Demo_Approve</members>
+        <members>PW15_Demo_Approved</members>
+        <members>PW15_Demo_Assumptions</members>
+        <members>PW15_Demo_BaseFee</members>
+        <members>PW15_Demo_Boundary</members>
+        <members>PW15_Demo_BuyerView</members>
+        <members>PW15_Demo_DecisionTime</members>
+        <members>PW15_Demo_EffectiveFee</members>
+        <members>PW15_Demo_Exception</members>
+        <members>PW15_Demo_High</members>
+        <members>PW15_Demo_Low</members>
+        <members>PW15_Demo_NoReview</members>
+        <members>PW15_Demo_Notice</members>
+        <members>PW15_Demo_Pending</members>
+        <members>PW15_Demo_ProposedFee</members>
+        <members>PW15_Demo_Reason</members>
+        <members>PW15_Demo_ReasonRequired</members>
+        <members>PW15_Demo_Reject</members>
+        <members>PW15_Demo_Rejected</members>
+        <members>PW15_Demo_Reset</members>
+        <members>PW15_Demo_ReviewerNotice</members>
+        <members>PW15_Demo_ReviewerView</members>
+        <members>PW15_Demo_Scenario</members>
+        <members>PW15_Demo_Status</members>
+        <members>PW15_Demo_Submit</members>
+        <members>PW15_Demo_Title</members>
+        <name>CustomLabel</name>
+    </types>
+    <types>
+        <members>pinewickApprovalDemo</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>67.0</version>
+</Package>

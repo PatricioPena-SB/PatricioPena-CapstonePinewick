@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata"><description>Allows decisions on the isolated return review audit. Does not authorize ERP submission or fee overrides.</description><label>Decide Pinewick Return Reviews</label></CustomPermission>

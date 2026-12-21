@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>PinewickReturnDemo</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Access to the synthetic PP-14 return eligibility training demo. This permission set does not grant access to buyer orders or submit returns.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Pinewick Return Demo</label>
+</PermissionSet>

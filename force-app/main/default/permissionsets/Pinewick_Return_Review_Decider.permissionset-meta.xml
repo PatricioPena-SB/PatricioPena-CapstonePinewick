@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata"><customPermissions><enabled>true</enabled><name>Pinewick_Decide_Return_Review</name></customPermissions><description>Decision capability only; no object access, assignment, or submission authorization is included.</description><label>Pinewick Return Review Decider</label></PermissionSet>

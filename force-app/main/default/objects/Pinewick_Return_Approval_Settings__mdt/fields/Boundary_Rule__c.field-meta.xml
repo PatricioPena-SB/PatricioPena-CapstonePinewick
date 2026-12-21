@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Boundary_Rule__c</fullName>
-    <description>Exact threshold treatment: NO_APPROVAL, REQUIRE_APPROVAL, or REVIEW. A blank or unrecognized value requires policy review. Set only when the business decision is confirmed.</description>
-    <fieldManageability>SubscriberControlled</fieldManageability>
-    <label>Threshold Boundary Rule</label>
-    <length>20</length>
-    <type>Text</type>
-</CustomField>

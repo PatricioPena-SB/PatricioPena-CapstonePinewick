@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Threshold_Currency__c</fullName>
-    <description>Currency of the configured threshold. The provisional line calculation recognizes USD only; missing or other values require policy review.</description>
-    <fieldManageability>SubscriberControlled</fieldManageability>
-    <label>Threshold Currency</label>
-    <length>3</length>
-    <type>Text</type>
-</CustomField>

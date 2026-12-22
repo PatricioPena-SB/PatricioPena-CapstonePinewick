@@ -1,0 +1,129 @@
+{
+  "datasetType": "Synthetic PP-18 return timeline test fixtures",
+  "source": "Assistant-authored mock data for UI tests only; not sourced from Salesforce or the ERP.",
+  "contractStatus": "Fictional fixture shape; it does not define or verify the ERP API schema.",
+  "records": [
+    {
+      "returnKey": "SYN-RET-REQUESTED-001",
+      "returnNumber": "SYN-RO-001",
+      "currentStatus": "Requested",
+      "creditPosted": false,
+      "creditMemoNumber": null,
+      "creditAmount": null,
+      "isStale": false,
+      "lastCheckedAt": null,
+      "milestones": [
+        { "key": "requested", "status": "Requested", "complete": true, "completedAt": "2026-12-20T14:00:00.000Z" },
+        { "key": "rmaIssued", "status": "RMA Issued", "complete": false, "completedAt": null },
+        { "key": "inTransit", "status": "In Transit", "complete": false, "completedAt": null },
+        { "key": "partiallyReceived", "status": "Partially Received", "complete": false, "completedAt": null },
+        { "key": "received", "status": "Received", "complete": false, "completedAt": null },
+        { "key": "credited", "status": "Credited", "complete": false, "completedAt": null }
+      ],
+      "lineItems": []
+    },
+    {
+      "returnKey": "SYN-RET-RMA-002",
+      "returnNumber": "SYN-RO-002",
+      "currentStatus": "RMA Issued",
+      "creditPosted": false,
+      "creditMemoNumber": null,
+      "creditAmount": null,
+      "isStale": false,
+      "lastCheckedAt": "2026-12-20T15:00:00.000Z",
+      "milestones": [
+        { "key": "requested", "status": "Requested", "complete": true, "completedAt": "2026-12-19T10:00:00.000Z" },
+        { "key": "rmaIssued", "status": "RMA Issued", "complete": true, "completedAt": "2026-12-20T15:00:00.000Z" },
+        { "key": "inTransit", "status": "In Transit", "complete": false, "completedAt": null },
+        { "key": "partiallyReceived", "status": "Partially Received", "complete": false, "completedAt": null },
+        { "key": "received", "status": "Received", "complete": false, "completedAt": null },
+        { "key": "credited", "status": "Credited", "complete": false, "completedAt": null }
+      ],
+      "lineItems": []
+    },
+    {
+      "returnKey": "SYN-RET-IN-TRANSIT-003",
+      "returnNumber": "SYN-RO-003",
+      "currentStatus": "In Transit",
+      "creditPosted": false,
+      "creditMemoNumber": null,
+      "creditAmount": null,
+      "isStale": false,
+      "lastCheckedAt": "2026-12-21T12:30:00.000Z",
+      "signalNote": "Synthetic example only; not evidence that a real carrier or ERP in-transit signal is available.",
+      "milestones": [
+        { "key": "requested", "status": "Requested", "complete": true, "completedAt": "2026-12-18T09:00:00.000Z" },
+        { "key": "rmaIssued", "status": "RMA Issued", "complete": true, "completedAt": "2026-12-19T11:00:00.000Z" },
+        { "key": "inTransit", "status": "In Transit", "complete": true, "completedAt": "2026-12-21T12:00:00.000Z" },
+        { "key": "partiallyReceived", "status": "Partially Received", "complete": false, "completedAt": null },
+        { "key": "received", "status": "Received", "complete": false, "completedAt": null },
+        { "key": "credited", "status": "Credited", "complete": false, "completedAt": null }
+      ],
+      "lineItems": []
+    },
+    {
+      "returnKey": "SYN-RET-PARTIAL-004",
+      "returnNumber": "SYN-RO-004",
+      "currentStatus": "Partially Received",
+      "creditPosted": false,
+      "creditMemoNumber": null,
+      "creditAmount": null,
+      "isStale": false,
+      "lastCheckedAt": "2026-12-21T14:10:00.000Z",
+      "milestones": [
+        { "key": "requested", "status": "Requested", "complete": true, "completedAt": "2026-12-17T09:00:00.000Z" },
+        { "key": "rmaIssued", "status": "RMA Issued", "complete": true, "completedAt": "2026-12-18T10:00:00.000Z" },
+        { "key": "inTransit", "status": "In Transit", "complete": true, "completedAt": "2026-12-20T08:00:00.000Z" },
+        { "key": "partiallyReceived", "status": "Partially Received", "complete": true, "completedAt": "2026-12-21T14:00:00.000Z" },
+        { "key": "received", "status": "Received", "complete": false, "completedAt": null },
+        { "key": "credited", "status": "Credited", "complete": false, "completedAt": null }
+      ],
+      "lineItems": [
+        { "key": "SYN-LINE-004-A", "expectedQuantity": 4, "receivedQuantity": 2 },
+        { "key": "SYN-LINE-004-B", "expectedQuantity": 3, "receivedQuantity": 0 }
+      ]
+    },
+    {
+      "returnKey": "SYN-RET-RECEIVED-005",
+      "returnNumber": "SYN-RO-005",
+      "currentStatus": "Received",
+      "creditPosted": false,
+      "creditMemoNumber": null,
+      "creditAmount": null,
+      "isStale": true,
+      "lastCheckedAt": "2026-12-20T08:00:00.000Z",
+      "milestones": [
+        { "key": "requested", "status": "Requested", "complete": true, "completedAt": "2026-12-15T10:00:00.000Z" },
+        { "key": "rmaIssued", "status": "RMA Issued", "complete": true, "completedAt": "2026-12-16T11:00:00.000Z" },
+        { "key": "inTransit", "status": "In Transit", "complete": true, "completedAt": "2026-12-18T08:00:00.000Z" },
+        { "key": "partiallyReceived", "status": "Partially Received", "complete": false, "completedAt": null },
+        { "key": "received", "status": "Received", "complete": true, "completedAt": "2026-12-20T07:30:00.000Z" },
+        { "key": "credited", "status": "Credited", "complete": false, "completedAt": null }
+      ],
+      "lineItems": [
+        { "key": "SYN-LINE-005-A", "expectedQuantity": 2, "receivedQuantity": 2 }
+      ]
+    },
+    {
+      "returnKey": "SYN-RET-CREDITED-006",
+      "returnNumber": "SYN-RO-006",
+      "currentStatus": "Credited",
+      "creditPosted": true,
+      "creditMemoNumber": "SYN-CM-006",
+      "creditAmount": 125.5,
+      "isStale": false,
+      "lastCheckedAt": "2026-12-21T16:30:00.000Z",
+      "milestones": [
+        { "key": "requested", "status": "Requested", "complete": true, "completedAt": "2026-12-12T10:00:00.000Z" },
+        { "key": "rmaIssued", "status": "RMA Issued", "complete": true, "completedAt": "2026-12-13T11:00:00.000Z" },
+        { "key": "inTransit", "status": "In Transit", "complete": true, "completedAt": "2026-12-15T08:00:00.000Z" },
+        { "key": "partiallyReceived", "status": "Partially Received", "complete": false, "completedAt": null },
+        { "key": "received", "status": "Received", "complete": true, "completedAt": "2026-12-17T13:00:00.000Z" },
+        { "key": "credited", "status": "Credited", "complete": true, "completedAt": "2026-12-21T16:00:00.000Z" }
+      ],
+      "lineItems": [
+        { "key": "SYN-LINE-006-A", "expectedQuantity": 2, "receivedQuantity": 2 }
+      ]
+    }
+  ]
+}

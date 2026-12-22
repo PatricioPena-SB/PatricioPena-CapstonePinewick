@@ -1,0 +1,75 @@
+<template>
+    <section class="timeline-card" aria-label={labels.progressAria}>
+        <h2 class="timeline-title">{labels.title}</h2>
+        <template lwc:if={isLoading}>
+            <p role="status">{labels.loading}</p>
+        </template>
+        <template lwc:elseif={errorMessage}>
+            <p class="error-message" role="alert">{errorMessage}</p>
+        </template>
+        <template lwc:elseif={hasTimeline}>
+            <template for:each={timeline} for:item="returnItem">
+                <article key={returnItem.returnKey} class="return-item">
+                    <h3 class="return-heading">{labels.returnNumber} {returnItem.returnNumber}</h3>
+                    <ol class="milestones">
+                        <template for:each={returnItem.milestones} for:item="milestone">
+                            <li key={milestone.key} class={milestone.className}>
+                                <span class="milestone-marker" aria-hidden="true"></span>
+                                <div class="milestone-copy">
+                                    <span class="milestone-label">{milestone.label}</span>
+                                    <template lwc:if={milestone.completedAt}>
+                                        <lightning-formatted-date-time
+                                            value={milestone.completedAt}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit"
+                                            hour="2-digit"
+                                            minute="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </template>
+                                </div>
+                            </li>
+                        </template>
+                    </ol>
+                    <template lwc:if={returnItem.hasLineItems}>
+                        <ul class="line-items">
+                            <template for:each={returnItem.lineItems} for:item="line">
+                                <li key={line.key}>{line.receivedLabel}</li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:if={returnItem.showCreditDetails}>
+                        <dl class="credit-details">
+                            <div>
+                                <dt>{labels.creditMemo}</dt>
+                                <dd>{returnItem.creditMemoNumber}</dd>
+                            </div>
+                            <div>
+                                <dt>{labels.creditAmount}</dt>
+                                <dd><lightning-formatted-number value={returnItem.creditAmount} format-style="currency"></lightning-formatted-number></dd>
+                            </div>
+                        </dl>
+                    </template>
+                    <template lwc:if={returnItem.isStale}>
+                        <p class="stale-notice" role="status">{returnItem.staleMessage}</p>
+                    </template>
+                    <template lwc:if={returnItem.lastCheckedAt}>
+                        <p class="last-checked"><span>{labels.lastChecked}</span>&nbsp;
+                            <lightning-formatted-date-time
+                                value={returnItem.lastCheckedAt}
+                                year="numeric"
+                                month="short"
+                                day="2-digit"
+                                hour="2-digit"
+                                minute="2-digit">
+                            </lightning-formatted-date-time>
+                        </p>
+                    </template>
+                </article>
+            </template>
+        </template>
+        <template lwc:else>
+            <p>{labels.empty}</p>
+        </template>
+    </section>
+</template>

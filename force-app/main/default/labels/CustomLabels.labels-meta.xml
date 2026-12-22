@@ -1,0 +1,1025 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>PW14_Available_Quantity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Available return quantity</shortDescription>
+        <value>Available quantity</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Boundary_Unconfirmed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return boundary policy unknown</shortDescription>
+        <value>Eligibility needs review: the return-window boundary-day policy has not been confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Buyer_Load_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return order load error</shortDescription>
+        <value>We could not load return information for this order. Please contact support.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Buyer_Loading</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return order loading</shortDescription>
+        <value>Loading order lines...</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Buyer_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return details unavailable</shortDescription>
+        <value>Return eligibility cannot yet be confirmed because shipment and product information is unavailable. No return can be submitted here.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Buyer_Waiting</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return order required</shortDescription>
+        <value>Choose an order to check its return eligibility.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Defective_Tool_Warranty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Defective tool warranty guidance</shortDescription>
+        <value>Not eligible for a regular return: a defective power tool may need a warranty claim. Warranty eligibility is not checked here.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Boundary</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Synthetic boundary line</shortDescription>
+        <value>Sample boundary-day product</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Conditions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sample condition heading</shortDescription>
+        <value>Practice: sample product conditions</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Cut</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Synthetic cut line</shortDescription>
+        <value>Sample cut-to-length product</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Training demo load error</shortDescription>
+        <value>Sample lines could not be loaded. No return has been submitted.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Expired</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Synthetic expired line</shortDescription>
+        <value>Sample outside-window product</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Hazmat</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Synthetic hazmat</shortDescription>
+        <value>Sample hazardous product</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Loading</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Training demo loading</shortDescription>
+        <value>Loading synthetic examples...</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_No</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sample condition no</shortDescription>
+        <value>No</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_None_Selected</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Training demo no selections</shortDescription>
+        <value>No practice lines selected.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Training demo notice</shortDescription>
+        <value>Training only: these are synthetic lines, not buyer orders. The demo includes days 30 and 90; whole quantities and zero prior returns are assumptions. Nothing is reserved, submitted, shipped or saved.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Product</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Synthetic product</shortDescription>
+        <value>Sample product</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Safety</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Synthetic safety gear</shortDescription>
+        <value>Sample safety gear</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Safety_Opened</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sample safety condition</shortDescription>
+        <value>Has sample safety gear DEMO-9 been opened?</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Selected</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Training demo selections</shortDescription>
+        <value>Practice selections only</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Special</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Synthetic special order</shortDescription>
+        <value>Sample special-order product</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Training demo title</shortDescription>
+        <value>Return eligibility training demo</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Tool</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Synthetic power tool</shortDescription>
+        <value>Sample power tool</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Tool_Defective</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sample defect condition</shortDescription>
+        <value>Is sample power tool DEMO-10 defective?</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Tool_Used</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sample used condition</shortDescription>
+        <value>Has sample power tool DEMO-10 been used?</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Unknown</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sample condition unknown</shortDescription>
+        <value>Not specified</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Demo_Yes</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sample condition yes</shortDescription>
+        <value>Yes</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Invalid_Line_Identity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return line identifiers need review</shortDescription>
+        <value>Selections are unavailable because an order line identifier is missing, duplicated or invalid. Contact support for help.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Invalid_Quantity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invalid return quantity</shortDescription>
+        <value>Enter a quantity between zero and the available quantity.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_No_Quantity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No return quantity</shortDescription>
+        <value>No quantity remains available for return on this line.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Quantity_Policy_Unknown</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return quantity policy unknown</shortDescription>
+        <value>Quantity selection is unavailable until the quantity policy is confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Selector_Empty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No return lines</shortDescription>
+        <value>No order lines are available.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Selector_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unconnected selector notice</shortDescription>
+        <value>Training preview only. Selections are not submitted or reserved.</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Selector_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Return line selector title</shortDescription>
+        <value>Select return lines</value>
+    </labels>
+    <labels>
+        <fullName>PW14_Whole_Quantity_Required</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Whole return quantity required</shortDescription>
+        <value>Enter a whole quantity between zero and the available quantity.</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Approve</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulate approve</shortDescription>
+        <value>Simulate approval</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Approved</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated approval decision</shortDescription>
+        <value>Simulated approval</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Assumptions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approval simulation assumptions</shortDescription>
+        <value>Example only: compare USD return value before fees with a $2,000 threshold; exactly $2,000 skips threshold review. The value basis and boundary still require business confirmation. A requested fee waiver always goes to simulated review.</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_BaseFee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Demonstration base fee</shortDescription>
+        <value>Example policy fee (15%):</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Boundary</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Boundary scenario</shortDescription>
+        <value>$2,000 — exact threshold</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_BuyerView</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Buyer simulation view</shortDescription>
+        <value>Buyer view — simulation</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_DecisionTime</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated decision time</shortDescription>
+        <value>Simulated decision time:</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_EffectiveFee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Demonstration effective fee</shortDescription>
+        <value>Simulated fee:</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Exception</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated fee waiver request</shortDescription>
+        <value>Request a simulated fee waiver</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_High</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Above threshold scenario</shortDescription>
+        <value>$2,500 — above threshold</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Low</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Below threshold scenario</shortDescription>
+        <value>$1,800 — below threshold</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_NoReview</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated no review</shortDescription>
+        <value>No simulated threshold review required; nothing was submitted.</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approval simulation notice</shortDescription>
+        <value>DEV TRAINING ONLY — use no real data. Changes exist only in this browser until reset or refresh. No real return, approval, ERP request or RMA is created. Anyone viewing this demo can act as the reviewer.</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Pending</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated approval pending</shortDescription>
+        <value>Awaiting simulated decision</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_ProposedFee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated requested fee</shortDescription>
+        <value>Requested fee if approved:</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Reason</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated decision reason</shortDescription>
+        <value>Simulated decision reason</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_ReasonRequired</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated reason required</shortDescription>
+        <value>Enter a reason for this simulated decision.</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Reject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulate reject</shortDescription>
+        <value>Simulate rejection</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Rejected</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated rejection decision</shortDescription>
+        <value>Simulated rejection</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Reset</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reset simulation</shortDescription>
+        <value>Start a new simulation</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_ReviewerNotice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated reviewer notice</shortDescription>
+        <value>This is role-play only; reviewer identity and authorization are not checked.</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_ReviewerView</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated reviewer view</shortDescription>
+        <value>Reviewer view — simulation</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Scenario</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approval simulation scenario</shortDescription>
+        <value>Synthetic return value</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated decision status</shortDescription>
+        <value>Simulated status:</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Submit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulate return review</shortDescription>
+        <value>Simulate request</value>
+    </labels>
+    <labels>
+        <fullName>PW15_Demo_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approval simulation title</shortDescription>
+        <value>Return approval simulation</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Account</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approved synthetic training account reference</shortDescription>
+        <value>Synthetic account reference (use SYNTHETIC-ACCOUNT-001)</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Apply</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Apply simulated response</shortDescription>
+        <value>Apply simulated response</value>
+    </labels>
+    <labels>
+        <fullName>PW16_ChangedMind</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason changed mind</shortDescription>
+        <value>Changed mind</value>
+    </labels>
+    <labels>
+        <fullName>PW16_ChooseIssued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulate issue</shortDescription>
+        <value>Simulate RMA issued</value>
+    </labels>
+    <labels>
+        <fullName>PW16_ChooseRejected</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulate rejection</shortDescription>
+        <value>Simulate rejection</value>
+    </labels>
+    <labels>
+        <fullName>PW16_ChooseTimeout</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulate timeout</shortDescription>
+        <value>Simulate ambiguous timeout</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Confirm</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Confirm mock creation</shortDescription>
+        <value>I confirm these inputs are synthetic and want to save a mock request in Dev.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Damaged</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason damaged</shortDescription>
+        <value>Damaged in transit</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Defective</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason defective</shortDescription>
+        <value>Defective</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Duplicate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate mock key</shortDescription>
+        <value>This correlation key is already in use. Do not resubmit; find the existing mock by key.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_DuplicateOrder</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason duplicate order</shortDescription>
+        <value>Duplicate order</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Error</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock save error</shortDescription>
+        <value>The mock request could not be saved. Check your access and try again.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Invalid</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invalid synthetic input</shortDescription>
+        <value>Use a generated TRAINING key, approved synthetic references, two distinct lines, positive whole quantities and a listed reason.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Issued</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock issued</shortDescription>
+        <value>Simulated RMA issued — this number is not real.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Key</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock key</shortDescription>
+        <value>Generated training correlation key (reuse it to prevent duplicates or look up a request)</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Line1</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock line one</shortDescription>
+        <value>Synthetic order line 1</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Line2</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock line two</shortDescription>
+        <value>Synthetic order line 2</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Lookup</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Find mock</shortDescription>
+        <value>Find existing mock by key</value>
+    </labels>
+    <labels>
+        <fullName>PW16_NotFound</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock not found</shortDescription>
+        <value>No accessible mock request was found for this key.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Internal-only mock submission notice</shortDescription>
+        <value>Internal training only: this flow is restricted to Standard internal users with Pinewick Mock Training Access. Use only approved synthetic fixtures: account SYNTHETIC-ACCOUNT-001, order SYNTHETIC-ORDER-001, and line references SYNTHETIC-LINE-001 through SYNTHETIC-LINE-010. Do not enter real customer or order information. This saves a mock request only; it does not create a return, contact ERP, issue a real RMA, credit or refund, or validate eligibility, fees or approval.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Order</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approved synthetic training order reference</shortDescription>
+        <value>Synthetic order reference (use SYNTHETIC-ORDER-001)</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Other</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason other</shortDescription>
+        <value>Other</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Outcome</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock response</shortDescription>
+        <value>Choose simulated response</value>
+    </labels>
+    <labels>
+        <fullName>PW16_OverOrdered</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason over ordered</shortDescription>
+        <value>Over-ordered</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Processing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock processing</shortDescription>
+        <value>Processing — no RMA has been issued.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Qty1</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock quantity one</shortDescription>
+        <value>Line 1 quantity</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Qty2</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock quantity two</shortDescription>
+        <value>Line 2 quantity</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Quality</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason quality</shortDescription>
+        <value>Quality issue</value>
+    </labels>
+    <labels>
+        <fullName>PW16_RMA</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Simulated RMA label</shortDescription>
+        <value>Simulated RMA</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Reason</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock reason</shortDescription>
+        <value>Simulated return reason</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Reconcile</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock reconciliation</shortDescription>
+        <value>Simulated timeout — outcome unknown; reconcile with staff before any retry.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Rejected</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock rejected</shortDescription>
+        <value>Simulated rejection — request not completed; refer to staff for follow-up.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock status</shortDescription>
+        <value>Mock request status</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Submit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Save mock</shortDescription>
+        <value>Save mock request</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock submission title</shortDescription>
+        <value>Return submission simulation</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Transition</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock already resolved</shortDescription>
+        <value>This mock is no longer processing. Do not resubmit; investigate its existing outcome.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_WrongOrdered</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason wrong ordered</shortDescription>
+        <value>Wrong item ordered</value>
+    </labels>
+    <labels>
+        <fullName>PW16_WrongShipped</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason wrong shipped</shortDescription>
+        <value>Wrong item shipped</value>
+    </labels>
+    <labels>
+        <fullName>PW_Bad_Date</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invalid date</shortDescription>
+        <value>Needs review: shipment date cannot be in the future.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Bad_Quantity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invalid quantity</shortDescription>
+        <value>Needs correction: use positive whole quantities, and do not request more than shipped on this line.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Blanket_Release</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Blanket order release</shortDescription>
+        <value>Blanket-order release</value>
+    </labels>
+    <labels>
+        <fullName>PW_Cut_To_Length</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cut-to-length flag</shortDescription>
+        <value>Cut-to-length product</value>
+    </labels>
+    <labels>
+        <fullName>PW_Duplicate_Line</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate line identifier</shortDescription>
+        <value>Needs correction: enter a different identifier for each order line.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Eligible_Result</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Provisional eligible result</shortDescription>
+        <value>Provisionally eligible on the supplied inputs. Prior and concurrent return quantities are not checked.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Excluded_Cut</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cut product exclusion</shortDescription>
+        <value>Not eligible: cut-to-length products are excluded.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Excluded_Safety</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Safety gear exclusion</shortDescription>
+        <value>Not eligible for a regular return: opened safety gear is excluded.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Excluded_Special</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Special order exclusion</shortDescription>
+        <value>Not eligible: special-order products are excluded.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Expired</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Outside return window</shortDescription>
+        <value>Not eligible: outside the assumed shipment-date return window. Boundary-day policy requires confirmation.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Facts_Confirmed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Confirm synthetic facts</shortDescription>
+        <value>I have confirmed the product type, condition, blanket-order status and hazmat flag for this synthetic line.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Hazmat</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Hazmat indicator</shortDescription>
+        <value>Product is hazardous material</value>
+    </labels>
+    <labels>
+        <fullName>PW_Hazmat_Result</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Hazmat return result</shortDescription>
+        <value>Provisionally eligible: branch drop-off only; do not ship by carrier. Prior and concurrent return quantities are not checked.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Incomplete_Review</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Incomplete facts</shortDescription>
+        <value>Needs review: product type, condition, blanket-order status and hazmat flag must be confirmed.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Line_Identifier</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Line identifier</shortDescription>
+        <value>Distinct order line identifier</value>
+    </labels>
+    <labels>
+        <fullName>PW_Line_One</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Line one</shortDescription>
+        <value>Order line 1</value>
+    </labels>
+    <labels>
+        <fullName>PW_Line_Two</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Line two</shortDescription>
+        <value>Order line 2</value>
+    </labels>
+    <labels>
+        <fullName>PW_Opened_Safety</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Opened safety gear</shortDescription>
+        <value>Safety gear has been opened</value>
+    </labels>
+    <labels>
+        <fullName>PW_Prototype_Intro</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Eligibility prototype notice</shortDescription>
+        <value>Training prototype: enter synthetic data for two distinct order lines. No records are read or written. Eligibility is provisional; previous and concurrent returns are not checked.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Requested_Quantity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Requested quantity</shortDescription>
+        <value>Quantity to return from this line</value>
+    </labels>
+    <labels>
+        <fullName>PW_Result_Notice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Prototype result notice</shortDescription>
+        <value>This is a demonstration only. No return, RMA, credit or shipment is created. Select Back to correct your inputs.</value>
+    </labels>
+    <labels>
+        <fullName>PW_Ship_Date</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shipment date</shortDescription>
+        <value>Shipment date</value>
+    </labels>
+    <labels>
+        <fullName>PW_Shipped_Quantity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shipped quantity</shortDescription>
+        <value>Quantity shipped on this line</value>
+    </labels>
+    <labels>
+        <fullName>PW_Special_Order</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Special-order flag</shortDescription>
+        <value>Special-order product</value>
+    </labels>
+    <labels>
+        <fullName>PW_Used_Tool</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Used tool flag</shortDescription>
+        <value>Power tool has been used</value>
+    </labels>
+    <labels>
+        <fullName>PW_Used_Tool_Warranty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tool warranty guidance</shortDescription>
+        <value>Not eligible for a regular return: a used power tool may need a warranty claim. Warranty eligibility is not checked here.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_AddLine</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add a mock return line</shortDescription>
+        <value>Add another return line</value>
+    </labels>
+    <labels>
+        <fullName>PW16_RemoveLine</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Remove a mock return line</shortDescription>
+        <value>Remove line</value>
+    </labels>
+    <labels>
+        <fullName>PW16_OrderLine</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approved synthetic line fixture reference</shortDescription>
+        <value>Synthetic order line identifier (use SYNTHETIC-LINE-001 through SYNTHETIC-LINE-010)</value>
+    </labels>
+    <labels>
+        <fullName>PW16_LineQuantity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Synthetic requested quantity</shortDescription>
+        <value>Requested quantity</value>
+    </labels>
+    <labels>
+        <fullName>PW16_LineReason</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason for a synthetic line</shortDescription>
+        <value>Reason for this line</value>
+    </labels>
+    <labels>
+        <fullName>PW16_RecoveryTitle</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Latest internal mock recovery requests</shortDescription>
+        <value>Latest 50 rejected, queued, or unresolved internal training requests</value>
+    </labels>
+    <labels>
+        <fullName>PW16_RecoveryRefresh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Refresh mock recovery items</shortDescription>
+        <value>Refresh recovery items</value>
+    </labels>
+    <labels>
+        <fullName>PW16_RecoveryEmpty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No internal mock recovery items</shortDescription>
+        <value>No rejected, queued, or unresolved internal training requests were found.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_Failure</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock failure details</shortDescription>
+        <value>Mock failure</value>
+    </labels>
+    <labels>
+        <fullName>PW16_NextAction</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock next step</shortDescription>
+        <value>Next step</value>
+    </labels>
+    <labels>
+        <fullName>PW16_RecoveryFollowUp</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock recovery staff follow-up</shortDescription>
+        <value>Review this training request with staff. This prototype cannot contact ERP or send buyer notifications.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_AccessDenied</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Internal training permission required</shortDescription>
+        <value>This mock flow is restricted to Standard internal users assigned Pinewick Mock Training Access.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_TrainingOnly</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reject references outside the approved fixture allowlist</shortDescription>
+        <value>Only pre-approved synthetic fixture references are accepted; the SYNTHETIC- prefix alone is not sufficient. Do not enter real customer or order information.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_QueueFailure</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock worker failure recovery</shortDescription>
+        <value>The simulated response worker failed. This request was moved to reconciliation for internal staff review.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_RefreshStatus</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Refresh pending mock status</shortDescription>
+        <value>Refresh request status</value>
+    </labels>
+    <labels>
+        <fullName>PW16_StillProcessing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock request still processing</shortDescription>
+        <value>The simulated response is still processing. Refresh the request to check again.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_DirectWriteDenied</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Direct edits are blocked for mock requests</shortDescription>
+        <value>Mock requests can be changed only through the internal training submission flow.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_PendingRecovery</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Queued mock response needs internal review</shortDescription>
+        <value>A simulated response is still queued. Check the request's last-updated time and async job before deciding the next step; do not resubmit it.</value>
+    </labels>
+    <labels>
+        <fullName>PW16_LastUpdated</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mock request last-updated time</shortDescription>
+        <value>Last updated</value>
+    </labels>
+    <labels>
+        <fullName>PW16_RecoveryCapWarning</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Warn that the recovery list can be incomplete</shortDescription>
+        <value>This list shows at most 50 recent requests. It may be incomplete; check for older items before considering the recovery queue clear.</value>
+    </labels>
+</CustomLabels>

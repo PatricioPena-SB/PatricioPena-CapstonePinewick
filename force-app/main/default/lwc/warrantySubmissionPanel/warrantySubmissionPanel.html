@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title={labels.title} icon-name="standard:case">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text={labels.title} size="small"></lightning-spinner>
+        </template>
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <lightning-input label={labels.manufacturer} value={manufacturer} disabled></lightning-input>
+            <lightning-input label={labels.status} value={status} disabled></lightning-input>
+            <lightning-input type="date" label={labels.submittedDate} value={submittedDate} disabled></lightning-input>
+            <lightning-input type="date" label={labels.sentDate} value={sentDate} disabled></lightning-input>
+            <lightning-combobox
+                label={labels.decision}
+                value={decisionValue}
+                options={decisionOptions}
+                onchange={handleDecisionChange}
+                disabled={actionsDisabled}>
+            </lightning-combobox>
+            <lightning-textarea
+                label={labels.decisionDetail}
+                value={decisionDetailValue}
+                onchange={handleDecisionDetailChange}
+                disabled={actionsDisabled}>
+            </lightning-textarea>
+            <lightning-input
+                label={labels.submissionReference}
+                value={submissionReferenceValue}
+                onchange={handleReferenceChange}
+                disabled={actionsDisabled}>
+            </lightning-input>
+            <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-top_x-small">
+                    <lightning-button class="slds-size_1-of-1" label={labels.generateCsv} variant="brand" onclick={handleGenerateCsv} disabled={actionsDisabled}></lightning-button>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-top_x-small">
+                    <lightning-button class="slds-size_1-of-1" label={labels.manualSubmission} onclick={handleManualSubmission} disabled={actionsDisabled}></lightning-button>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-top_x-small">
+                    <lightning-button class="slds-size_1-of-1" label={labels.recordSent} onclick={handleMarkSent} disabled={actionsDisabled}></lightning-button>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-top_x-small">
+                    <lightning-button class="slds-size_1-of-1" label={labels.saveDecision} onclick={handleSaveDecision} disabled={actionsDisabled}></lightning-button>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

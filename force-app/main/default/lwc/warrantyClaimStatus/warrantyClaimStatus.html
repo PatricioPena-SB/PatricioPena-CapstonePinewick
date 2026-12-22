@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title={labels.title} icon-name="standard:case">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text={labels.title} size="small"></lightning-spinner>
+        </template>
+        <div class="status-content">
+            <template if:true={hasError}>
+                <p class="error-message" role="alert">{labels.loadError}</p>
+            </template>
+            <template if:false={hasError}>
+                <template if:true={hasClaims}>
+                    <div class="claim-list">
+                        <template for:each={claims} for:item="claim">
+                            <article key={claim.id} class="claim-card">
+                                <div class="claim-grid">
+                                    <div class="claim-field">
+                                        <p class="claim-label">{labels.caseReference}</p>
+                                        <p class="claim-number">{claim.caseNumber}</p>
+                                    </div>
+                                    <div class="claim-field">
+                                        <p class="claim-label">{labels.status}</p>
+                                        <p class="claim-value">{claim.status}</p>
+                                    </div>
+                                    <div class="claim-field">
+                                        <p class="claim-label">{labels.submittedDate}</p>
+                                        <lightning-formatted-date-time class="claim-value" value={claim.submittedDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                                    </div>
+                                    <div class="claim-field">
+                                        <p class="claim-label">{labels.sentDate}</p>
+                                        <lightning-formatted-date-time class="claim-value" value={claim.sentDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                                    </div>
+                                    <template if:true={claim.hasDecision}>
+                                        <div class="claim-field decision-field">
+                                            <p class="claim-label">{labels.decision}</p>
+                                            <p class="claim-value">{claim.decision}</p>
+                                            <template if:true={claim.decisionDetail}>
+                                                <p class="claim-label detail-label">{labels.decisionDetail}</p>
+                                                <p class="claim-value">{claim.decisionDetail}</p>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </article>
+                        </template>
+                    </div>
+                </template>
+                <template if:false={hasClaims}>
+                    <p class="empty-message">{labels.noClaims}</p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

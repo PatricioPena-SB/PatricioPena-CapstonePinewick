@@ -1,0 +1,203 @@
+<template>
+    <template lwc:if={hasTrainingAccess}>
+    <lightning-card title={labels.Title} icon-name="standard:orders">
+        <div>
+            <p>{labels.Notice}</p>
+            <lightning-input
+                name="key"
+                data-name="key"
+                label={labels.Key}
+                value={key}
+                disabled={busy}
+                onchange={handleInput}
+                maxlength="41"
+                pattern="^TRAINING-[A-Fa-f0-9]{32}$"
+                message-when-pattern-mismatch={labels.TrainingOnly}
+            ></lightning-input>
+            <lightning-button
+                label={labels.Lookup}
+                onclick={handleLookup}
+                disabled={busy}
+            ></lightning-button>
+            <lightning-input
+                name="account"
+                data-name="account"
+                label={labels.Account}
+                value={account}
+                disabled={busy}
+                onchange={handleInput}
+                maxlength="80"
+                pattern="^SYNTHETIC-.+$"
+                message-when-pattern-mismatch={labels.TrainingOnly}
+                required
+                data-submit
+            ></lightning-input>
+            <lightning-input
+                name="order"
+                data-name="order"
+                label={labels.Order}
+                value={order}
+                disabled={busy}
+                onchange={handleInput}
+                maxlength="80"
+                pattern="^SYNTHETIC-.+$"
+                message-when-pattern-mismatch={labels.TrainingOnly}
+                required
+                data-submit
+            ></lightning-input>
+
+            <template for:each={lines} for:item="line">
+                <section key={line.key}>
+                    <lightning-input
+                        label={labels.OrderLine}
+                        value={line.lineReference}
+                        disabled={busy}
+                        data-line-key={line.key}
+                        data-field="lineReference"
+                        onchange={handleLineInput}
+                        maxlength="80"
+                        pattern="^SYNTHETIC-.+$"
+                        message-when-pattern-mismatch={labels.TrainingOnly}
+                        required
+                        data-submit
+                        data-line-reference
+                    ></lightning-input>
+                    <lightning-input
+                        type="number"
+                        label={labels.LineQuantity}
+                        value={line.quantity}
+                        disabled={busy}
+                        data-line-key={line.key}
+                        data-field="quantity"
+                        onchange={handleLineInput}
+                        min="1"
+                        max="999999999"
+                        step="1"
+                        required
+                        data-submit
+                    ></lightning-input>
+                    <lightning-combobox
+                        label={labels.LineReason}
+                        value={line.reason}
+                        options={reasonOptions}
+                        disabled={busy}
+                        data-line-key={line.key}
+                        data-field="reason"
+                        onchange={handleLineInput}
+                        required
+                        data-submit
+                    ></lightning-combobox>
+                    <lightning-button
+                        label={labels.RemoveLine}
+                        data-line-key={line.key}
+                        onclick={handleRemoveLine}
+                        disabled={cannotRemoveLine}
+                    ></lightning-button>
+                </section>
+            </template>
+            <lightning-button
+                label={labels.AddLine}
+                onclick={handleAddLine}
+                disabled={busy}
+                data-add-line
+            ></lightning-button>
+
+            <lightning-input
+                type="checkbox"
+                name="confirmed"
+                data-name="confirmed"
+                label={labels.Confirm}
+                checked={confirmed}
+                disabled={busy}
+                onchange={handleInput}
+            ></lightning-input>
+            <lightning-button
+                variant="brand"
+                label={labels.Submit}
+                onclick={handleSubmit}
+                disabled={cannotSubmit}
+                data-submit-request
+            ></lightning-button>
+
+            <template lwc:if={error}>
+                <div role="alert">{error}</div>
+            </template>
+            <template lwc:if={record}>
+                <section aria-live="polite">
+                    <p><strong>{labels.Status}</strong></p>
+                    <p>{statusMessage}</p>
+                    <template lwc:if={responsePending}>
+                        <p>{labels.StillProcessing}</p>
+                        <lightning-button
+                            label={labels.RefreshStatus}
+                            onclick={handleRefreshStatus}
+                            disabled={busy}
+                            data-refresh-status
+                        ></lightning-button>
+                    </template>
+                    <template lwc:if={record.Mock_RMA__c}>
+                        <p>{labels.RMA}: {record.Mock_RMA__c}</p>
+                    </template>
+                    <template lwc:if={record.Failure_Summary__c}>
+                        <p><strong>{labels.Failure}:</strong> {record.Failure_Summary__c}</p>
+                    </template>
+                    <template lwc:if={record.Next_Action__c}>
+                        <p><strong>{labels.NextAction}:</strong> {record.Next_Action__c}</p>
+                    </template>
+                    <lightning-combobox
+                        name="outcome"
+                        data-name="outcome"
+                        label={labels.Outcome}
+                        value={outcome}
+                        options={outcomeOptions}
+                        disabled={busy}
+                        onchange={handleInput}
+                        data-outcome
+                    ></lightning-combobox>
+                    <lightning-button
+                        label={labels.Apply}
+                        onclick={handleOutcome}
+                        disabled={canApply}
+                        data-apply-outcome
+                    ></lightning-button>
+                </section>
+            </template>
+
+            <section aria-labelledby="recovery-title">
+                <h2 id="recovery-title">{labels.RecoveryTitle}</h2>
+                <lightning-button
+                    label={labels.RecoveryRefresh}
+                    onclick={handleRecoveryRefresh}
+                    disabled={busy}
+                    data-recovery-refresh
+                ></lightning-button>
+                <template lwc:if={recoveryError}>
+                    <div role="alert">{recoveryError}</div>
+                </template>
+                <template lwc:if={recoveryMayBeTruncated}>
+                    <p role="status">{labels.RecoveryCapWarning}</p>
+                </template>
+                <template lwc:if={recoveryQueueEmpty}>
+                    <p>{labels.RecoveryEmpty}</p>
+                </template>
+                <template for:each={recoveryQueue} for:item="item">
+                    <article key={item.Id}>
+                        <p><strong>{labels.Key}:</strong> {item.Correlation_Key__c}</p>
+                        <p><strong>{labels.Status}:</strong> {item.Status__c}</p>
+                        <p><strong>{labels.Failure}:</strong> {item.Failure_Summary__c}</p>
+                        <p><strong>{labels.LastUpdated}:</strong>
+                            <lightning-formatted-date-time value={item.LastModifiedDate}></lightning-formatted-date-time>
+                        </p>
+                        <p><strong>{labels.NextAction}:</strong> {item.Next_Action__c}</p>
+                    </article>
+                </template>
+            </section>
+        </div>
+    </lightning-card>
+    </template>
+    <template lwc:else>
+        <lightning-card title={labels.Title} icon-name="standard:orders">
+            <p>{labels.AccessDenied}</p>
+        </lightning-card>
+    </template>
+</template>

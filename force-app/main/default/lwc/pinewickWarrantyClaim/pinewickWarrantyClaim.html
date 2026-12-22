@@ -1,0 +1,123 @@
+<template>
+    <section aria-labelledby="claim-title">
+        <h2 id="claim-title">{labels.title}</h2>
+        <p>{labels.notice}</p>
+
+        <template lwc:if={submitting}>
+            <p role="status">{labels.submitting}</p>
+        </template>
+        <template lwc:elseif={waitingForOrder}>
+            <p>{labels.waiting}</p>
+        </template>
+        <template lwc:elseif={showLoading}>
+            <p role="status">{labels.loading}</p>
+        </template>
+        <template lwc:elseif={failed}>
+            <p role="alert">{labels.loadError}</p>
+        </template>
+        <template lwc:elseif={showEmpty}>
+            <p>{labels.noLines}</p>
+        </template>
+
+        <template lwc:if={showLineList}>
+            <ul>
+                <template for:each={lines} for:item="line">
+                    <li key={line.lineKey}>
+                        <h3>{line.productName}</h3>
+                        <template lwc:if={line.productCode}><p>{line.productCode}</p></template>
+                        <p>{labels.purchaseDate}: {line.purchaseDate}</p>
+                        <p>{line.reviewMessage}</p>
+                        <lightning-button
+                            label={labels.startClaim}
+                            value={line.lineKey}
+                            data-line-id={line.lineKey}
+                            disabled={submitting}
+                            onclick={handleSelectLine}>
+                        </lightning-button>
+                    </li>
+                </template>
+            </ul>
+        </template>
+
+        <template lwc:if={showClaimForm}>
+            <div>
+                <h3>{selectedLine.productName}</h3>
+                <p>{labels.purchaseDate}: {selectedLine.purchaseDate}</p>
+                <lightning-input
+                    name="serialNumber"
+                    type="text"
+                    label={labels.serialNumber}
+                    value={serialNumber}
+                    required
+                    disabled={submitting}
+                    maxlength="255"
+                    onchange={handleInputChange}>
+                </lightning-input>
+                <lightning-input
+                    name="inServiceDate"
+                    type="date"
+                    label={labels.inServiceDate}
+                    value={inServiceDate}
+                    required
+                    disabled={submitting}
+                    onchange={handleInputChange}>
+                </lightning-input>
+                <lightning-textarea
+                    name="problemDescription"
+                    label={labels.problem}
+                    value={problemDescription}
+                    required
+                    disabled={submitting}
+                    maxlength="30000"
+                    onchange={handleInputChange}>
+                </lightning-textarea>
+                <lightning-button
+                    label={labels.submitLabel}
+                    variant="brand"
+                    data-action="submit"
+                    disabled={submitting}
+                    onclick={submitSelectedClaim}>
+                </lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={submissionFailed}>
+            <p role="alert">{labels.submitError}</p>
+        </template>
+
+        <template lwc:if={hasSubmissionErrors}>
+            <ul>
+                <template for:each={submissionErrors} for:item="failedClaim">
+                    <li key={failedClaim.orderSummaryId} role="alert">
+                        <p>{labels.priorSubmitError}</p>
+                        <p>{failedClaim.productName}</p>
+                    </li>
+                </template>
+            </ul>
+        </template>
+
+        <template lwc:if={hasSubmittedClaims}>
+            <ul>
+                <template for:each={submittedClaims} for:item="claim">
+                    <li key={claim.caseId}>
+                        <div role="status">
+                            <p>{labels.success}</p>
+                            <p>{claim.productName}: {claim.caseId}</p>
+                            <lightning-file-upload
+                                label={labels.uploadEvidence}
+                                name={claim.caseId}
+                                record-id={claim.caseId}
+                                accept={acceptedFormats}
+                                multiple
+                                onuploadfinished={handleUploadFinished}>
+                            </lightning-file-upload>
+                            <template lwc:if={claim.uploaded}>
+                                <p>{labels.uploadSuccess}</p>
+                            </template>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </template>
+    </section>
+</template>

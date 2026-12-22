@@ -1,0 +1,38 @@
+<template>
+    <section aria-labelledby="return-title">
+        <h2 id="return-title">{labels.title}</h2>
+        <p>{noticeText}</p>
+        <template lwc:if={hasInvalidIdentities}>
+            <p role="alert">{labels.invalidIdentity}</p>
+        </template>
+        <template lwc:if={hasLines}>
+            <ul>
+                <template for:each={rows} for:item="line">
+                    <li key={line.rowKey} class={line.rowClass} data-row>
+                        <h3>{line.productName}</h3>
+                        <p>{labels.lineIdentifier}: {line.lineKey}</p>
+                        <p>{line.message}</p>
+                        <template lwc:if={line.availableQuantity}>
+                            <p>{labels.available}: {line.availableQuantity}</p>
+                        </template>
+                        <lightning-input type="number" label={labels.requested} value={line.quantity}
+                            data-row-key={line.rowKey} min="0" max={line.availableQuantity} step={quantityStep}
+                            disabled={line.disabled} onchange={handleQuantityChange}>
+                        </lightning-input>
+                        <template lwc:if={line.canChooseReason}>
+                            <lightning-combobox label={labels.returnReason} value={line.returnReason} options={returnReasons}
+                                data-row-key={line.rowKey} onchange={handleReasonChange}>
+                            </lightning-combobox>
+                        </template>
+                        <template lwc:if={line.invalid}>
+                            <p role="alert">{invalidQuantityMessage}</p>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <template lwc:else>
+            <p>{labels.empty}</p>
+        </template>
+    </section>
+</template>

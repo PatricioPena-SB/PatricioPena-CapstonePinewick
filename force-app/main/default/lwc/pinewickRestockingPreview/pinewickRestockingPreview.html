@@ -1,0 +1,40 @@
+<template>
+    <section aria-labelledby="fee-heading">
+        <h2 id="fee-heading">{labels.title}</h2>
+        <p>{labels.notice}</p>
+        <template lwc:if={hasLines}>
+            <dl>
+                <template for:each={displayLines} for:item="line">
+                    <div key={line.key} data-id="line">
+                        <dt>{line.label}</dt>
+                        <dd>
+                            <template lwc:if={line.showAmount}>
+                                <lightning-formatted-number value={line.amount} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number>
+                            </template>
+                            <template lwc:elseif={line.showWarranty}>
+                                <span data-id="warranty">{labels.warranty}</span>
+                            </template>
+                            <template lwc:else>
+                                <span data-id="review">{labels.review}</span>
+                            </template>
+                        </dd>
+                    </div>
+                </template>
+            </dl>
+            <dl data-id="total">
+                <dt>{labels.total}</dt>
+                <dd>
+                    <template lwc:if={totalAmount}>
+                        <lightning-formatted-number data-id="total-amount" value={totalAmount} format-style="currency" currency-code="USD" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number>
+                    </template>
+                    <template lwc:else>
+                        <span data-id="total-review">{labels.review}</span>
+                    </template>
+                </dd>
+            </dl>
+        </template>
+        <template lwc:else>
+            <p data-id="empty">{labels.empty}</p>
+        </template>
+    </section>
+</template>

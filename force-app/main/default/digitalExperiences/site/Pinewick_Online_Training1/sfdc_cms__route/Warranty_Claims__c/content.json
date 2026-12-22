@@ -1,0 +1,11 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "Warranty Claims",
+  "contentBody" : {
+    "activeViewId" : "Warranty_Claims",
+    "configurationTags" : [ ],
+    "pageAccess" : "RequiresLogin",
+    "routeType" : "custom-warranty-claims",
+    "urlPrefix" : "warranty-claims"
+  }
+}

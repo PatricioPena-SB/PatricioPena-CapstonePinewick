@@ -1,0 +1,5 @@
+{
+  "apiName" : "Warranty_Claims",
+  "type" : "sfdc_cms__view",
+  "path" : "views"
+}

@@ -1,0 +1,67 @@
+:host {
+    display: block;
+    color: var(--dxp-g-root-contrast);
+    font-family: inherit;
+}
+
+.status-content {
+    padding: 1rem;
+    color: var(--dxp-g-root-contrast);
+}
+
+.claim-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.claim-card {
+    padding: 1rem;
+    border: 1px solid var(--dxp-g-neutral);
+    border-radius: 0.25rem;
+    background: var(--dxp-g-root);
+    color: var(--dxp-g-root-contrast);
+}
+
+.claim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.claim-field {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.claim-label {
+    margin: 0 0 0.25rem;
+    color: var(--dxp-s-form-element-label-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.claim-value,
+.empty-message {
+    color: var(--dxp-s-body-text-color);
+}
+
+.claim-number {
+    color: var(--dxp-s-text-heading-small-color);
+    font-weight: 700;
+}
+
+.detail-label {
+    margin-top: 0.75rem;
+}
+
+.error-message {
+    color: var(--dxp-g-root-contrast);
+    border-inline-start: 0.25rem solid var(--dxp-g-brand);
+    padding-inline-start: 0.75rem;
+}
+
+@media (max-width: 40rem) {
+    .claim-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

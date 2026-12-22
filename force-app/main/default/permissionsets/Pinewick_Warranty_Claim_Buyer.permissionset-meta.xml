@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>PinewickWarrantyClaims</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Grants Apex class access to the buyer-facing warranty claim intake. It does not grant Case, order, or file access; those remain governed by the buyer's existing object permissions and record sharing.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Pinewick Warranty Claim Buyer</label>
+</PermissionSet>

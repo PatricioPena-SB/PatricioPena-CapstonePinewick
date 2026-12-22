@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ERP_Line_Number__c</fullName>
+    <description>Source ERP line identifier, retained separately for each order line.</description>
+    <label>ERP Line Number</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

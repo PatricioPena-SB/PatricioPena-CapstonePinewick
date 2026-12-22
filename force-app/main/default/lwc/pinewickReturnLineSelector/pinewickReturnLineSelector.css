@@ -1,0 +1,7 @@
+.line {
+    padding-block: var(--dxp-s-spacing-small, 0.75rem);
+}
+
+.line-disabled {
+    opacity: 0.65;
+}

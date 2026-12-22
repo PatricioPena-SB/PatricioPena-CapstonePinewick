@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_Status__c</fullName>
+    <label>Buyer Status</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Requested</fullName><default>false</default><label>Requested</label></value>
+            <value><fullName>RMA_Issued</fullName><default>false</default><label>RMA issued</label></value>
+            <value><fullName>In_Transit</fullName><default>false</default><label>In transit</label></value>
+            <value><fullName>Partially_Received</fullName><default>false</default><label>Partially received</label></value>
+            <value><fullName>Received</fullName><default>false</default><label>Received</label></value>
+            <value><fullName>Credited</fullName><default>false</default><label>Credited</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

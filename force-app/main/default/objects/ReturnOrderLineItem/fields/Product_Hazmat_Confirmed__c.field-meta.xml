@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Hazmat_Confirmed__c</fullName>
+    <formula>Product2.Hazmat_Confirmed__c</formula>
+    <label>Product Hazmat Confirmed</label>
+    <description>False means the linked product's hazardous-material classification is not confirmed.</description>
+    <type>Checkbox</type>
+</CustomField>

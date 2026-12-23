@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_No_Receipt__c</fullName>
+    <description>True only when neither a partial nor full receipt timestamp is recorded for the return order.</description>
+    <formula>AND(ISBLANK(Partially_Received_At__c), ISBLANK(Received_At__c))</formula>
+    <label>Is No Receipt</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns><field>ReturnOrder$Return_Order_Number_Display__c</field></columns>
+    <columns><field>ReturnOrder$Status</field></columns>
+    <columns><field>ReturnOrder$Return_Branch__c</field></columns>
+    <columns><field>ReturnOrder$Expected_Dropoff_Time__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$Product_Name_Display__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$Product_Hazmat_Confirmed__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$Product_Hazmat__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$QuantityExpected</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$ERP_Received_Quantity__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$Transport_Mode__c</field></columns>
+    <description>PP-19 home-branch drop-off lines with branch, scheduled time, product, expected and ERP-received quantities, hazmat value and confirmation flag; unknown hazmat classification remains visible for review.</description>
+    <filter>
+        <criteriaItems>
+            <column>ReturnOrder$StatusCategory</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Canceled</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ReturnOrder$StatusCategory</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Closed</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ReturnOrder.ReturnOrderLineItems$Transport_Mode__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>Home Branch Drop-off</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ReturnOrder.ReturnOrderLineItems$Is_Unreceived__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>1</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ReturnOrder$Is_Branch_Dropoff_Ready__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>1</value>
+        </criteriaItems>
+        <booleanFilter>1 AND 2 AND 3 AND 4 AND 5</booleanFilter>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>PP-21 Expected Drop-Offs</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>PP21_Returns_With_Line_Items__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>false</showGrandTotal>
+    <showSubTotals>false</showSubTotals>
+    <sortColumn>ReturnOrder$Expected_Dropoff_Time__c</sortColumn>
+    <sortOrder>Asc</sortOrder>
+</Report>

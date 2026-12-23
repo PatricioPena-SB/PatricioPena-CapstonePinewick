@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Hazmat__c</fullName>
+    <formula>Product2.Hazmat__c</formula>
+    <label>Product Hazmat</label>
+    <description>Product hazard classification; interpret only when Product Hazmat Confirmed is true.</description>
+    <type>Checkbox</type>
+</CustomField>

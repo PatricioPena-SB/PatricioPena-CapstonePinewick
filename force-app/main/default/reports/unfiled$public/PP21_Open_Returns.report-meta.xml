@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns><field>ReturnOrder$Return_Order_Number_Display__c</field></columns>
+    <columns><field>ReturnOrder$Status</field></columns>
+    <columns><field>ReturnOrder$Return_Branch__c</field></columns>
+    <columns><field>ReturnOrder$Return_Age_Days__c</field></columns>
+    <columns><field>ReturnOrder$ExpectedArrivalDate</field></columns>
+    <columns><field>ReturnOrder$Expected_Dropoff_Time__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$Product_Name_Display__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$Product_Hazmat_Confirmed__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$Product_Hazmat__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$QuantityExpected</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$ERP_Received_Quantity__c</field></columns>
+    <columns><field>ReturnOrder.ReturnOrderLineItems$Transport_Mode__c</field></columns>
+    <description>Open returns with status, return branch, age, arrival or drop-off time, line item quantities, confirmed hazmat status and PP-19 transport mode.</description>
+    <filter>
+        <criteriaItems>
+            <column>ReturnOrder$StatusCategory</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Canceled</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ReturnOrder$StatusCategory</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Closed</value>
+        </criteriaItems>
+        <booleanFilter>1 AND 2</booleanFilter>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>PP-21 Open Returns</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>PP21_Returns_With_Line_Items__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>false</showGrandTotal>
+    <showSubTotals>false</showSubTotals>
+    <sortColumn>ReturnOrder$Return_Age_Days__c</sortColumn>
+    <sortOrder>Desc</sortOrder>
+</Report>

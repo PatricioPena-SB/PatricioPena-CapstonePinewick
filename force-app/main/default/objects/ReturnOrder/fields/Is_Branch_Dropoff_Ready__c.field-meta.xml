@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Branch_Dropoff_Ready__c</fullName>
+    <description>True when PP-19 branch drop-off routing has a destination branch and scheduled drop-off time. Transport Mode remains the routing decision and unknown safety data should stay visible to staff.</description>
+    <formula>AND(NOT(ISBLANK(Return_Branch__c)), NOT(ISBLANK(Expected_Dropoff_Time__c)))</formula>
+    <label>Branch and Time Provided</label>
+    <type>Checkbox</type>
+</CustomField>

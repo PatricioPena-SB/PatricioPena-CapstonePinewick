@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Over_10_Days__c</fullName>
+    <formula>NOW() - CreatedDate &gt; 10</formula>
+    <label>Is Over 10 Days</label>
+    <type>Checkbox</type>
+</CustomField>
